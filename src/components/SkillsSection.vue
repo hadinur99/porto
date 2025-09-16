@@ -1,18 +1,14 @@
 <template>
   <section id="skills" class="section">
     <div class="container">
-      <h2 class="title is-2 has-text-centered mb-6">Skills</h2>
-      <div class="columns is-multiline">
-        <div class="column is-6-tablet is-4-desktop" v-for="(skill, index) in skills" :key="index">
-          <div class="card h-100">
-            <div class="card-content">
-              <div class="has-text-centered">
-                <span class="icon is-large">
-                  <i :class="skill.icon"></i>
-                </span>
-                <h3 class="title is-5 mt-3">{{ skill.name }}</h3>
-              </div>
+      <h2 class="is-2 has-text-centered mb-6 has-text-gradient">Skills</h2>
+      <div class="skills-container">
+        <div class="skills-grid">
+          <div class="skill-card" v-for="(skill, index) in skills" :key="index">
+            <div class="skill-icon">
+              <i :class="skill.icon"></i>
             </div>
+            <h3 class="skill-name">{{ skill.name }}</h3>
           </div>
         </div>
       </div>
@@ -43,9 +39,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.h-100 {
-  height: 100%;
-}
-</style>

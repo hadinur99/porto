@@ -1,25 +1,28 @@
 <template>
   <section id="experience" class="section">
     <div class="container">
-      <h2 class="title is-2 has-text-centered mb-6">Work Experience</h2>
+      <h2 class="is-2 has-text-centered mb-6 has-text-gradient">Work Experience</h2>
       <div class="timeline">
         <div class="timeline-item" v-for="(job, index) in experiences" :key="index">
           <div class="timeline-marker is-icon">
             <i class="fas fa-briefcase"></i>
           </div>
           <div class="timeline-content">
-            <div class="card">
-              <div class="card-content">
-                <p class="title is-4">{{ job.title }}</p>
-                <p class="subtitle is-5">{{ job.company }} - {{ job.location }}</p>
-                <p class="has-text-weight-bold">{{ job.period }}</p>
-                <div class="content mt-4">
-                  <ul>
-                    <li v-for="(point, idx) in job.responsibilities" :key="idx">{{ point }}</li>
-                  </ul>
-                  <div class="mt-4">
-                    <span class="tag is-primary mr-2 mb-2" v-for="(tech, idx) in job.techStack" :key="idx">{{ tech }}</span>
-                  </div>
+            <div class="experience-card">
+              <div class="card-header">
+                <div class="job-title">{{ job.title }}</div>
+                <div class="company-location">
+                  <span class="company">{{ job.company }}</span>
+                  <span class="location">{{ job.location }}</span>
+                </div>
+                <div class="period">{{ job.period }}</div>
+              </div>
+              <div class="card-body">
+                <ul class="responsibilities">
+                  <li v-for="(point, idx) in job.responsibilities" :key="idx">{{ point }}</li>
+                </ul>
+                <div class="tech-stack">
+                  <span class="tech-tag" v-for="(tech, idx) in job.techStack" :key="idx">{{ tech }}</span>
                 </div>
               </div>
             </div>
@@ -98,64 +101,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-.timeline {
-  margin-left: 1rem;
-}
-
-.timeline-item {
-  padding-left: 2rem;
-  position: relative;
-}
-
-.timeline-item:not(:last-child) {
-  padding-bottom: 2rem;
-}
-
-.timeline-item:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 0.75rem;
-  top: 2rem;
-  bottom: 0;
-  width: 2px;
-  background-color: var(--border-color);
-}
-
-.timeline-marker {
-  position: absolute;
-  left: 0;
-  top: 0.5rem;
-}
-
-.timeline-marker.is-icon {
-  background-color: var(--primary-color);
-  border: 3px solid var(--bg-color);
-  border-radius: 50%;
-  width: 2rem;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.timeline-marker i {
-  color: white;
-  font-size: 0.9rem;
-}
-
-.timeline-content {
-  padding-top: 0.5rem;
-}
-
-@media screen and (max-width: 768px) {
-  .timeline {
-    margin-left: 0.5rem;
-  }
-  
-  .timeline-item {
-    padding-left: 1.5rem;
-  }
-}
-</style>
